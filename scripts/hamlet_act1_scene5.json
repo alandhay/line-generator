@@ -1,0 +1,149 @@
+{
+  "id": "hamlet-act1-scene5",
+  "title": "Hamlet — Act I, Scene V (excerpt)",
+  "author": "William Shakespeare",
+  "characters": [
+    {
+      "id": "GHOST",
+      "name": "Ghost of Hamlet's Father",
+      "description": "The murdered king, returned from purgatory. Grave, sepulchral, commanding.",
+      "voice_hints": {
+        "gender": "male",
+        "age": "old",
+        "accent": "british",
+        "tone": "deep, resonant, solemn"
+      },
+      "color": "cyan"
+    },
+    {
+      "id": "HAMLET",
+      "name": "Hamlet",
+      "description": "Prince of Denmark. Young, quick, veering between dread and resolve.",
+      "voice_hints": {
+        "gender": "male",
+        "age": "young",
+        "accent": "british",
+        "tone": "intense, urgent, expressive"
+      },
+      "color": "magenta"
+    }
+  ],
+  "lines": [
+    {
+      "id": "L001",
+      "type": "stage",
+      "text": "Enter GHOST and HAMLET, apart from the others upon the battlements."
+    },
+    {
+      "id": "L002",
+      "character": "HAMLET",
+      "text": "Whither wilt thou lead me? Speak; I'll go no further.",
+      "direction": "wary, planted",
+      "pause_after": 0.5
+    },
+    {
+      "id": "L003",
+      "character": "GHOST",
+      "text": "Mark me.",
+      "direction": "low, absolute",
+      "pause_after": 0.8
+    },
+    {
+      "id": "L004",
+      "character": "HAMLET",
+      "text": "I will.",
+      "pause_after": 0.4
+    },
+    {
+      "id": "L005",
+      "character": "GHOST",
+      "text": "My hour is almost come, when I to sulphurous and tormenting flames must render up myself.",
+      "direction": "weary, dreadful",
+      "pause_after": 0.6
+    },
+    {
+      "id": "L006",
+      "character": "HAMLET",
+      "text": "Alas, poor ghost!",
+      "direction": "pity breaking through",
+      "pause_after": 0.4
+    },
+    {
+      "id": "L007",
+      "character": "GHOST",
+      "text": "Pity me not, but lend thy serious hearing to what I shall unfold.",
+      "pause_after": 0.5
+    },
+    {
+      "id": "L008",
+      "character": "HAMLET",
+      "text": "Speak; I am bound to hear.",
+      "pause_after": 0.3
+    },
+    {
+      "id": "L009",
+      "character": "GHOST",
+      "text": "So art thou to revenge, when thou shalt hear.",
+      "direction": "the hook set",
+      "pause_after": 0.7
+    },
+    {
+      "id": "L010",
+      "character": "HAMLET",
+      "text": "What?",
+      "direction": "flat, cold",
+      "pause_after": 0.6
+    },
+    {
+      "id": "L011",
+      "character": "GHOST",
+      "text": "I am thy father's spirit, doomed for a certain term to walk the night, and for the day confined to fast in fires, till the foul crimes done in my days of nature are burnt and purged away.",
+      "direction": "the great revelation",
+      "pause_after": 0.9
+    },
+    {
+      "id": "L012",
+      "character": "GHOST",
+      "text": "List, list, O, list! If thou didst ever thy dear father love —",
+      "pause_after": 0.4
+    },
+    {
+      "id": "L013",
+      "character": "HAMLET",
+      "text": "O God!",
+      "direction": "torn out of him",
+      "pause_after": 0.5
+    },
+    {
+      "id": "L014",
+      "character": "GHOST",
+      "text": "Revenge his foul and most unnatural murder.",
+      "direction": "quiet, terrible",
+      "pause_after": 1.0
+    },
+    {
+      "id": "L015",
+      "character": "HAMLET",
+      "text": "Murder!",
+      "pause_after": 0.5
+    },
+    {
+      "id": "L016",
+      "character": "GHOST",
+      "text": "Murder most foul, as in the best it is; but this most foul, strange and unnatural.",
+      "pause_after": 0.6
+    },
+    {
+      "id": "L017",
+      "character": "HAMLET",
+      "text": "Haste me to know't, that I, with wings as swift as meditation or the thoughts of love, may sweep to my revenge.",
+      "direction": "resolve, rising",
+      "pause_after": 0.8
+    },
+    {
+      "id": "L018",
+      "type": "stage",
+      "text": "The GHOST turns toward the paling east. Cock-crow."
+    }
+  ]
+}
