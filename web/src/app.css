@@ -1,0 +1,54 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.app__bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0a0c10;
+}
+
+.app__brand {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+.app__sub {
+  color: #e2c56a;
+}
+
+.app__meta {
+  font-size: 0.95rem;
+  color: #c7ccd4;
+}
+
+.app__select {
+  margin-left: auto;
+  background: #14171d;
+  color: #f2f4f8;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 0.3em 0.5em;
+  font: inherit;
+}
+
+.app__stage {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.app__message {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: #9aa0a6;
+  font-size: 1rem;
+  padding: 2rem;
+  text-align: center;
+}

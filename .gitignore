@@ -8,3 +8,8 @@ __pycache__/
 dist/
 build/
 .claude/settings.local.json
+
+# node / web build outputs
+node_modules/
+web/dist/
+web/dist-mcp/

@@ -1,0 +1,226 @@
+{
+  "schema": "line-generator/performance@1",
+  "id": "hamlet-act1-scene5",
+  "title": "Hamlet — Act I, Scene V (excerpt)",
+  "author": "William Shakespeare",
+  "characters": [
+    {
+      "id": "GHOST",
+      "name": "Ghost of Hamlet's Father",
+      "color": "#5ec8d8"
+    },
+    {
+      "id": "HAMLET",
+      "name": "Hamlet",
+      "color": "#d886c9"
+    }
+  ],
+  "segments": [
+    {
+      "lineId": "L001",
+      "type": "stage",
+      "text": "Enter GHOST and HAMLET, apart from the others upon the battlements.",
+      "pauseAfter": 0.4,
+      "speaker": null,
+      "color": "#9aa0a6",
+      "audio": null,
+      "displayDuration": 4.48
+    },
+    {
+      "lineId": "L002",
+      "type": "speech",
+      "text": "Whither wilt thou lead me? Speak; I'll go no further.",
+      "pauseAfter": 0.5,
+      "characterId": "HAMLET",
+      "speaker": "Hamlet",
+      "color": "#d886c9",
+      "direction": "wary, planted",
+      "audio": "L002__e7f6a20327d2.mp3",
+      "duration": 3.019
+    },
+    {
+      "lineId": "L003",
+      "type": "speech",
+      "text": "Mark me.",
+      "pauseAfter": 0.8,
+      "characterId": "GHOST",
+      "speaker": "Ghost of Hamlet's Father",
+      "color": "#5ec8d8",
+      "direction": "low, absolute",
+      "audio": "L003__24fb689cb1e6.mp3",
+      "duration": 0.975
+    },
+    {
+      "lineId": "L004",
+      "type": "speech",
+      "text": "I will.",
+      "pauseAfter": 0.4,
+      "characterId": "HAMLET",
+      "speaker": "Hamlet",
+      "color": "#d886c9",
+      "audio": "L004__5595ccd333a2.mp3",
+      "duration": 0.789
+    },
+    {
+      "lineId": "L005",
+      "type": "speech",
+      "text": "My hour is almost come, when I to sulphurous and tormenting flames must render up myself.",
+      "pauseAfter": 0.6,
+      "characterId": "GHOST",
+      "speaker": "Ghost of Hamlet's Father",
+      "color": "#5ec8d8",
+      "direction": "weary, dreadful",
+      "audio": "L005__1c0dd9074c76.mp3",
+      "duration": 7.57
+    },
+    {
+      "lineId": "L006",
+      "type": "speech",
+      "text": "Alas, poor ghost!",
+      "pauseAfter": 0.4,
+      "characterId": "HAMLET",
+      "speaker": "Hamlet",
+      "color": "#d886c9",
+      "direction": "pity breaking through",
+      "audio": "L006__190a77a98478.mp3",
+      "duration": 1.533
+    },
+    {
+      "lineId": "L007",
+      "type": "speech",
+      "text": "Pity me not, but lend thy serious hearing to what I shall unfold.",
+      "pauseAfter": 0.5,
+      "characterId": "GHOST",
+      "speaker": "Ghost of Hamlet's Father",
+      "color": "#5ec8d8",
+      "audio": "L007__7371bf73b521.mp3",
+      "duration": 5.108
+    },
+    {
+      "lineId": "L008",
+      "type": "speech",
+      "text": "Speak; I am bound to hear.",
+      "pauseAfter": 0.3,
+      "characterId": "HAMLET",
+      "speaker": "Hamlet",
+      "color": "#d886c9",
+      "audio": "L008__9db95b64c03c.mp3",
+      "duration": 1.718
+    },
+    {
+      "lineId": "L009",
+      "type": "speech",
+      "text": "So art thou to revenge, when thou shalt hear.",
+      "pauseAfter": 0.7,
+      "characterId": "GHOST",
+      "speaker": "Ghost of Hamlet's Father",
+      "color": "#5ec8d8",
+      "direction": "the hook set",
+      "audio": "L009__2993793c2c33.mp3",
+      "duration": 3.39
+    },
+    {
+      "lineId": "L010",
+      "type": "speech",
+      "text": "What?",
+      "pauseAfter": 0.6,
+      "characterId": "HAMLET",
+      "speaker": "Hamlet",
+      "color": "#d886c9",
+      "direction": "flat, cold",
+      "audio": "L010__13a54948ac30.mp3",
+      "duration": 0.557
+    },
+    {
+      "lineId": "L011",
+      "type": "speech",
+      "text": "I am thy father's spirit, doomed for a certain term to walk the night, and for the day confined to fast in fires, till the foul crimes done in my days of nature are burnt and purged away.",
+      "pauseAfter": 0.9,
+      "characterId": "GHOST",
+      "speaker": "Ghost of Hamlet's Father",
+      "color": "#5ec8d8",
+      "direction": "the great revelation",
+      "audio": "L011__537d66130f22.mp3",
+      "duration": 15.279
+    },
+    {
+      "lineId": "L012",
+      "type": "speech",
+      "text": "List, list, O, list! If thou didst ever thy dear father love —",
+      "pauseAfter": 0.4,
+      "characterId": "GHOST",
+      "speaker": "Ghost of Hamlet's Father",
+      "color": "#5ec8d8",
+      "audio": "L012__6d6ce2de84a7.mp3",
+      "duration": 5.805
+    },
+    {
+      "lineId": "L013",
+      "type": "speech",
+      "text": "O God!",
+      "pauseAfter": 0.5,
+      "characterId": "HAMLET",
+      "speaker": "Hamlet",
+      "color": "#d886c9",
+      "direction": "torn out of him",
+      "audio": "L013__d056dfcf3310.mp3",
+      "duration": 0.929
+    },
+    {
+      "lineId": "L014",
+      "type": "speech",
+      "text": "Revenge his foul and most unnatural murder.",
+      "pauseAfter": 1.0,
+      "characterId": "GHOST",
+      "speaker": "Ghost of Hamlet's Father",
+      "color": "#5ec8d8",
+      "direction": "quiet, terrible",
+      "audio": "L014__6c0514d5a7c9.mp3",
+      "duration": 3.715
+    },
+    {
+      "lineId": "L015",
+      "type": "speech",
+      "text": "Murder!",
+      "pauseAfter": 0.5,
+      "characterId": "HAMLET",
+      "speaker": "Hamlet",
+      "color": "#d886c9",
+      "audio": "L015__c5760f23a92e.mp3",
+      "duration": 0.65
+    },
+    {
+      "lineId": "L016",
+      "type": "speech",
+      "text": "Murder most foul, as in the best it is; but this most foul, strange and unnatural.",
+      "pauseAfter": 0.6,
+      "characterId": "GHOST",
+      "speaker": "Ghost of Hamlet's Father",
+      "color": "#5ec8d8",
+      "audio": "L016__848b3591a1a5.mp3",
+      "duration": 7.059
+    },
+    {
+      "lineId": "L017",
+      "type": "speech",
+      "text": "Haste me to know't, that I, with wings as swift as meditation or the thoughts of love, may sweep to my revenge.",
+      "pauseAfter": 0.8,
+      "characterId": "HAMLET",
+      "speaker": "Hamlet",
+      "color": "#d886c9",
+      "direction": "resolve, rising",
+      "audio": "L017__2619ad407d4e.mp3",
+      "duration": 6.92
+    },
+    {
+      "lineId": "L018",
+      "type": "stage",
+      "text": "The GHOST turns toward the paling east. Cock-crow.",
+      "pauseAfter": 0.4,
+      "speaker": null,
+      "color": "#9aa0a6",
+      "audio": null,
+      "displayDuration": 3.64
+    }
+  ]
+}

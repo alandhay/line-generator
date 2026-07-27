@@ -1,0 +1,43 @@
+/* Wrapper for the autocue when hosted inside an MCP panel. Inherits host theme
+   variables; the autocue itself reads them too. */
+.mcp-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--color-background-primary, #0d0f13);
+  color: var(--color-text-primary, #f2f4f8);
+  border-radius: var(--border-radius-lg, 10px);
+  overflow: hidden;
+}
+
+.mcp-msg {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-text-secondary, #9aa0a6);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 0.95rem;
+}
+
+.mcp-fs {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 0.3em 0.7em;
+  border-radius: var(--border-radius-md, 6px);
+  border: 1px solid var(--color-border-primary, rgba(255, 255, 255, 0.18));
+  background: color-mix(in srgb, var(--color-background-primary, #0d0f13) 70%, transparent);
+  color: var(--color-text-primary, #f2f4f8);
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+.mcp-fs:hover {
+  opacity: 1;
+}

@@ -2,14 +2,23 @@
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 from typing import Optional
+
+# Keep Rich's box-drawing and arrows alive even when stdout is a cp1252 pipe.
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
+    except Exception:
+        pass
 
 import typer
 from rich.console import Console
 from rich.table import Table
 
 from . import tts
+from .export_web import export_bundle
 from .models import Script, VoiceMap
 from .teleprompter import run as run_teleprompter
 from .voices import MissingApiKey, auto_assign, get_client, list_voices
@@ -22,6 +31,7 @@ app = typer.Typer(
 console = Console()
 
 DEFAULT_AUDIO_ROOT = Path("audio")
+DEFAULT_WEB_PUBLIC = Path("web") / "public"
 
 
 def _client():
@@ -161,6 +171,32 @@ def play(
         console.print(f"[yellow]warning:[/] {len(missing)} lines have no audio; they'll be skipped")
 
     run_teleprompter(script, vmap, audio, console=console)
+
+
+@app.command("export")
+def export_cmd(
+    script_path: Path = typer.Argument(...),
+    audio_root: Path = typer.Option(DEFAULT_AUDIO_ROOT, "--audio-root"),
+    web_public: Path = typer.Option(DEFAULT_WEB_PUBLIC, "--web-public"),
+):
+    """Write a web bundle (performance.json + audio) for the React autocue.
+
+    Reads whatever `generate` has already produced; lines without audio are
+    exported as timed segments so the autocue still paces them.
+    """
+    script = _load_script(script_path)
+    result = export_bundle(script, audio_root, web_public)
+    console.print(
+        f"[bold green]exported[/] {result.segments} segments "
+        f"({result.with_audio} with audio) → {result.performance_path}"
+    )
+    if result.with_audio < result.segments:
+        gap = result.segments - result.with_audio
+        console.print(
+            f"[yellow]note:[/] {gap} segment(s) have no audio and will be timed on screen. "
+            "Run `generate` first for full voicing."
+        )
+    console.print("[grey58]Then: cd web && npm install && npm run dev[/]")
 
 
 @app.command()

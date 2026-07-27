@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "line-generator": {
+      "command": "python",
+      "args": [
+        "C:\\Users\\aland\\OneDrive\\My Documents\\Engineering\\11labs\\line-generator\\mcp_server\\server.py"
+      ],
+      "//": "ELEVENLABS_API_KEY is read from the repo .env; or set it here under an \"env\" key."
+    }
+  }
+}

@@ -58,7 +58,12 @@ Prefer not to install? Everything works via `PYTHONPATH=src python -m line_gener
 | `assign <script>` | Give each character a distinct voice; writes an editable voice map |
 | `generate <script>` | Synthesise every spoken line, skipping anything already cached |
 | `play <script>` | Teleprompter playback of the generated audio |
+| `export <script>` | Write a web bundle (`performance.json` + audio) for the React autocue |
 | `run <script>` | assign (if needed) → generate → play |
+
+Two front-ends consume what the CLI produces: a **React autocue** that scrolls
+the script in sync with playback, and an **MCP App** that renders that autocue
+inside Claude Desktop. See below.
 
 ---
 
@@ -235,17 +240,22 @@ iterate on the other, or keep several voice maps for the same scene and pass
 
 ## Architecture
 
-Six modules, each with one job, arranged so the expensive and impure parts stay
-at the edges.
+Each module has one job, arranged so the expensive and impure parts stay at the
+edges.
 
 | module | role |
 | --- | --- |
 | `models.py` | Script and voice-map schemas (pydantic), validation, cache-key hashing |
 | `voices.py` | ElevenLabs client construction, voice listing, assignment scoring |
 | `tts.py` | Synthesis, caching, the manifest, stale-file pruning |
+| `export_web.py` | Build the `performance.json` timeline + web bundle from generated audio |
 | `player.py` | Non-blocking audio playback with backend fallback |
 | `teleprompter.py` | The Rich playback view |
 | `cli.py` | Typer commands; the only module that talks to the terminal |
+
+Front-ends: `web/` (React autocue — standalone and the shared `<Autocue>`
+component) and `mcp_server/` (Python MCP App server that reuses this pipeline and
+serves that component to Claude Desktop).
 
 ```
 cli.py
@@ -265,6 +275,57 @@ re-render, or diff two runs.
 
 `models.py` has no I/O and no dependency on the other modules, so validation and
 cache-key logic can be exercised without an API key or a sound card.
+
+---
+
+## Web autocue
+
+A React front-end (`web/`) that scrolls the script like a broadcast autocue —
+text glides smoothly upward past a fixed reading line, the current line brightest
+and its neighbours fading with distance, in exact sync with the audio.
+
+```bash
+line-generator generate scripts/hamlet_act1_scene5.json   # if not already voiced
+line-generator export   scripts/hamlet_act1_scene5.json   # writes web/public/performances/…
+cd web && npm install && npm run dev                       # http://localhost:5173
+```
+
+How the sync works: each spoken line is its own clip. The engine plays clips
+sequentially through one `<audio>` element and drives the scroll from the
+element's real `currentTime`, so it's self-correcting rather than a guessed
+timeline. Unvoiced lines (stage directions, or anything not yet generated) are
+paced by a wall clock instead, and `pause_after` inserts the beat between lines.
+
+The component is deliberately split so it can be reused:
+
+- **`web/src/autocue/`** — a pure, host-agnostic `<Autocue performance={…}
+  resolveAudioUrl={…} />` plus its engine. It knows nothing about where the data
+  came from.
+- **`web/src/App.tsx`** — the standalone data-source: fetches `performance.json`
+  over HTTP. This is the *only* file the MCP App below replaces.
+
+`npm run build` emits a single self-contained `index.html`.
+
+## MCP App (Claude Desktop)
+
+`mcp_server/` is a local **MCP App server** (Python, `FastMCP`) that lets Claude
+drive the pipeline through tools and renders the autocue **as an interactive
+panel inside Claude Desktop**. It runs on your machine — nothing is published.
+
+```bash
+cd web && npm install && npm run build:mcp && cd ..   # build the panel UI
+# add mcp_server/server.py to claude_desktop_config.json, restart Claude, then:
+#   "perform the Hamlet scene"  →  the autocue renders in the conversation
+```
+
+It reuses the CLI pipeline directly (no duplication) and the same `<Autocue>`
+component (only the data-source swaps: `web/src/mcp-app.tsx` pulls the
+performance from the host instead of fetching it). Audio is delivered to the
+sandboxed panel inlined as `data:` URIs, so it needs no network access. Tools:
+`list_scenes`, `assign_voices`, `generate_audio` (the only one that spends
+credits, and only when called), `perform_scene`, and an app-only
+`get_performance`. Full setup and the Claude Desktop config are in
+[`mcp_server/README.md`](mcp_server/README.md).
 
 ---
 

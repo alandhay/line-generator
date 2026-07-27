@@ -1,0 +1,163 @@
+/* The autocue is styled to inherit an MCP host's theme when present (var(--*)),
+   and to look right on its own via the fallbacks. */
+
+.autocue {
+  --ac-bg: var(--color-background-primary, #0d0f13);
+  --ac-fg: var(--color-text-primary, #f2f4f8);
+  --ac-dim: var(--color-text-secondary, #9aa0a6);
+  --ac-line: var(--color-border-primary, rgba(255, 255, 255, 0.14));
+  --ac-accent: var(--color-accent, #e2c56a);
+  --ac-font: var(--font-sans, "Georgia", "Times New Roman", serif);
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--ac-bg);
+  color: var(--ac-fg);
+  font-family: var(--ac-font);
+}
+
+.autocue__viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The fixed reading line the active text glides onto. */
+.autocue__readingline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0;
+  border-top: 1px solid var(--ac-accent);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 3;
+}
+.autocue__readingline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -5px;
+  border: 5px solid transparent;
+  border-left-color: var(--ac-accent);
+}
+
+/* Soft masks top and bottom so lines enter and leave gently. */
+.autocue__fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 26%;
+  z-index: 2;
+  pointer-events: none;
+}
+.autocue__fade--top {
+  top: 0;
+  background: linear-gradient(to bottom, var(--ac-bg), transparent);
+}
+.autocue__fade--bottom {
+  bottom: 0;
+  background: linear-gradient(to top, var(--ac-bg), transparent);
+}
+
+.autocue__column {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: 0 8% 0 10%;
+  will-change: transform;
+}
+
+.autocue__seg {
+  padding: 0.55em 0;
+  cursor: pointer;
+  transition: opacity 120ms linear;
+}
+.autocue__seg--stage {
+  text-align: center;
+}
+
+.autocue__speaker {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  color: var(--seg-color, var(--ac-dim));
+  margin-bottom: 0.25em;
+}
+
+.autocue__text {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  line-height: 1.28;
+  font-weight: 500;
+}
+
+.autocue__stage {
+  margin: 0;
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--ac-dim);
+}
+
+.autocue__direction {
+  margin: 0.3em 0 0;
+  font-style: italic;
+  font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+  color: var(--ac-dim);
+}
+
+/* The line sitting on the reading line gets the accent and full presence. */
+.autocue__seg.is-active .autocue__text {
+  color: var(--ac-fg);
+}
+.autocue__seg.is-active .autocue__speaker {
+  color: var(--seg-color, var(--ac-accent));
+}
+.autocue__seg.is-active {
+  text-shadow: 0 0 24px color-mix(in srgb, var(--seg-color, var(--ac-accent)) 30%, transparent);
+}
+
+/* Trailing space so the last line can still reach the reading line. */
+.autocue__tail {
+  height: 60vh;
+}
+
+.autocue__controls {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--ac-line);
+  background: var(--ac-bg);
+}
+
+.autocue__btn {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.45em 1em;
+  border-radius: var(--border-radius-md, 8px);
+  border: 1px solid var(--ac-line);
+  background: var(--ac-accent);
+  color: #16130a;
+  cursor: pointer;
+}
+.autocue__btn--ghost {
+  background: transparent;
+  color: var(--ac-fg);
+}
+.autocue__btn:hover {
+  filter: brightness(1.08);
+}
+
+.autocue__counter {
+  margin-left: auto;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8rem;
+  color: var(--ac-dim);
+}

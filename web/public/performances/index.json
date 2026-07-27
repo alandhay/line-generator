@@ -1,0 +1,10 @@
+{
+  "performances": [
+    {
+      "id": "hamlet-act1-scene5",
+      "title": "Hamlet — Act I, Scene V (excerpt)",
+      "author": "William Shakespeare",
+      "path": "performances/hamlet-act1-scene5/performance.json"
+    }
+  ]
+}
