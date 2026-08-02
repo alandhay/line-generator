@@ -18,11 +18,20 @@ logic is duplicated. The server is modelled on the ext-apps `say-server`.
 
 | tool | model-visible | spends credits | purpose |
 | --- | :--: | :--: | --- |
+| `create_scene` | ✓ | | Save a new performable scene from a structured script (the model converts raw text → schema) |
 | `list_scenes` | ✓ | | List scenes and how many lines are voiced |
 | `assign_voices` | ✓ | | Cast each character to a distinct voice (writes an editable map) |
-| `generate_audio` | ✓ | **yes** | Synthesise the scene's lines (cached; only called explicitly) |
+| `generate_audio` | ✓ | **yes** | Synthesise the scene's lines (auto-casts if unassigned; cached; only called explicitly) |
 | `perform_scene` | ✓ | | Open the autocue panel for a scene |
 | `get_performance` | app-only | | Timeline + audio (data URIs) the panel pulls; hidden from the model |
+
+### Making a scene from your own text
+
+Paste a script (or describe one) into the chat and ask Claude to perform it.
+Claude converts your text into the scene schema, calls `create_scene` to save
+it, then `generate_audio` (this is the credit-spending step — it auto-casts
+voices first if you haven't run `assign_voices`) and `perform_scene`. The whole
+"send a script → hear it performed" loop is those three tools.
 
 Audio reaches the sandboxed panel inlined as `data:` URIs, so the UI needs no
 network access (the host CSP allows `media-src data:`).

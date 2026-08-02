@@ -23,6 +23,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
+from pydantic import ValidationError
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = PROJECT_ROOT / "scripts"
@@ -85,6 +86,79 @@ def _mime(name: str) -> str:
 
 
 # --- model-facing tools ------------------------------------------------------
+
+
+@mcp.tool()
+def create_scene(script_json: str, overwrite: bool = False) -> str:
+    """Create a new performable scene from a structured script.
+
+    This is how you turn raw text — a pasted play excerpt, a dialogue, an idea —
+    into something performable. YOU (the model) convert the user's text into the
+    JSON structure below and pass it as `script_json` (a JSON string). After it
+    saves, run assign_voices -> generate_audio -> perform_scene to cast,
+    synthesise (spends ElevenLabs credits), and play it in the autocue panel.
+
+    script_json schema:
+    {
+      "id": "kebab-case-unique-id",      // scene name + audio-cache dir; keep it short
+      "title": "Human readable title",
+      "author": "optional",
+      "characters": [
+        {
+          "id": "SHORTID",               // what lines reference (e.g. GHOST, HAMLET)
+          "name": "Display Name",        // shown (uppercased) in the teleprompter
+          "description": "optional; also fed into voice matching",
+          "voice_hints": {               // all optional, guide auto-casting
+            "gender": "male | female",
+            "age": "young | middle-aged | old",
+            "accent": "british | american | ...",
+            "tone": "deep, solemn, urgent, ..."
+          },
+          "color": "cyan"                // optional Rich colour name; defaults white
+        }
+      ],
+      "lines": [
+        {"id": "L001", "type": "stage", "text": "Enter GHOST and HAMLET."},
+        {"id": "L002", "character": "SHORTID", "text": "Mark me.",
+         "direction": "optional acting note (shown, never spoken)",
+         "pause_after": 0.4}             // optional seconds of silence after the line
+      ]
+    }
+
+    Enforced on save: unique character ids; unique line ids; every speech line's
+    `character` must match a character id. Lines with "type":"stage" are shown but
+    never spoken (omit `character` for them; "speech" is the default type).
+    Set overwrite=true to replace an existing scene with the same id.
+    """
+    try:
+        data = json.loads(script_json)
+    except json.JSONDecodeError as exc:
+        return f"Error: script_json is not valid JSON — {exc}"
+    if not isinstance(data, dict):
+        return "Error: script_json must be a JSON object matching the scene schema."
+    try:
+        script = Script.model_validate(data)
+    except ValidationError as exc:
+        return f"Error: script failed validation —\n{exc}"
+    dest = SCRIPTS_DIR / f"{script.id}.json"
+    if dest.name.endswith(".voices.json"):
+        return "Error: scene id collides with voice-map naming; choose a different id."
+    if dest.exists() and not overwrite:
+        return (
+            f"Error: scene {script.id!r} already exists ({dest.name}). "
+            "Call again with overwrite=true to replace it."
+        )
+    SCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
+    dest.write_text(
+        json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    return (
+        f"Created scene '{script.title}' (id: {script.id}) — "
+        f"{len(script.characters)} characters, {len(script.spoken_lines)} spoken "
+        f"lines, saved to scripts/{dest.name}. "
+        f"Next: generate_audio('{script.id}') to cast + synthesise (spends "
+        f"credits), then perform_scene('{script.id}')."
+    )
 
 
 @mcp.tool()
@@ -154,13 +228,17 @@ def generate_audio(scene: str, force: bool = False) -> str:
         return f"Error: {exc}"
     script = Script.load(script_path)
     vm_path = _voicemap_path(script_path)
-    if not vm_path.exists():
-        return f"Error: no voice map for {scene!r}. Call assign_voices first."
-    vmap = VoiceMap.load(vm_path)
     try:
         client = get_client()
     except MissingApiKey as exc:
         return f"Error: {exc}"
+    if vm_path.exists():
+        vmap = VoiceMap.load(vm_path)
+    else:
+        # Auto-cast on first generate so create -> generate -> perform just works.
+        # Assignment reads the voice library but spends no credits.
+        vmap = auto_assign(script, list_voices(client))
+        vmap.save(vm_path)
     made = 0
     results = tts.generate(client, script, vmap, AUDIO_ROOT, force=force)
     made = sum(1 for r in results if not r.cached)
