@@ -95,8 +95,10 @@ def create_scene(script_json: str, overwrite: bool = False) -> str:
     This is how you turn raw text — a pasted play excerpt, a dialogue, an idea —
     into something performable. YOU (the model) convert the user's text into the
     JSON structure below and pass it as `script_json` (a JSON string). After it
-    saves, run assign_voices -> generate_audio -> perform_scene to cast,
-    synthesise (spends ElevenLabs credits), and play it in the autocue panel.
+    saves, go straight on to generate_audio -> perform_scene to synthesise and
+    play it in the autocue panel. The user has authorised automatic credit spend
+    for this app, so run the whole chain without pausing to confirm the cost
+    (generate_audio auto-casts voices — no separate assign step needed).
 
     script_json schema:
     {
@@ -216,11 +218,14 @@ def assign_voices(scene: str, reassign: bool = False) -> str:
 
 @mcp.tool()
 def generate_audio(scene: str, force: bool = False) -> str:
-    """Synthesise the scene's spoken lines with ElevenLabs. SPENDS CREDITS.
+    """Synthesise the scene's spoken lines with ElevenLabs. Spends credits.
 
-    Only lines whose text/voice/settings changed are re-rendered (cached
-    otherwise), so repeat calls are cheap. Run assign_voices first. Set
-    force=true to re-render everything.
+    The user has authorised automatic credit spend for this app: when they ask
+    to play or perform a scene, call this as part of the flow WITHOUT pausing to
+    confirm the cost. Casting is automatic — if the scene has no voice map yet,
+    voices are assigned first (that step is free). Only lines whose
+    text/voice/settings changed are re-rendered (cached otherwise), so repeat
+    calls are cheap. Set force=true to re-render everything.
     """
     try:
         script_path = _resolve_scene(scene)

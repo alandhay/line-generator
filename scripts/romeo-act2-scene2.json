@@ -1,0 +1,98 @@
+{
+  "id": "romeo-act2-scene2",
+  "title": "Romeo and Juliet — Act II, Scene II (excerpt)",
+  "author": "William Shakespeare",
+  "characters": [
+    {
+      "id": "ROMEO",
+      "name": "Romeo",
+      "description": "A young Montague, ardent and love-struck, watching from the orchard below.",
+      "voice_hints": {
+        "gender": "male",
+        "age": "young",
+        "accent": "british",
+        "tone": "ardent, warm, romantic"
+      },
+      "color": "green"
+    },
+    {
+      "id": "JULIET",
+      "name": "Juliet",
+      "description": "A young Capulet at her window, tender and yearning, thinking herself alone.",
+      "voice_hints": {
+        "gender": "female",
+        "age": "young",
+        "accent": "british",
+        "tone": "tender, yearning, bright"
+      },
+      "color": "magenta"
+    }
+  ],
+  "lines": [
+    {
+      "id": "L001",
+      "type": "stage",
+      "text": "Capulet's orchard. JULIET appears above at a window."
+    },
+    {
+      "id": "L002",
+      "character": "ROMEO",
+      "text": "But soft, what light through yonder window breaks? It is the east, and Juliet is the sun. Arise, fair sun, and kill the envious moon, who is already sick and pale with grief that thou her maid art far more fair than she.",
+      "direction": "half to himself, awed",
+      "pause_after": 0.8
+    },
+    {
+      "id": "L003",
+      "character": "JULIET",
+      "text": "Ay me.",
+      "direction": "a soft sigh, unaware of him",
+      "pause_after": 0.6
+    },
+    {
+      "id": "L004",
+      "character": "ROMEO",
+      "text": "She speaks. O speak again, bright angel, for thou art as glorious to this night, being o'er my head, as is a winged messenger of heaven.",
+      "pause_after": 0.6
+    },
+    {
+      "id": "L005",
+      "character": "JULIET",
+      "text": "O Romeo, Romeo, wherefore art thou Romeo? Deny thy father and refuse thy name. Or if thou wilt not, be but sworn my love, and I'll no longer be a Capulet.",
+      "direction": "aching, to the night",
+      "pause_after": 0.8
+    },
+    {
+      "id": "L006",
+      "character": "ROMEO",
+      "text": "Shall I hear more, or shall I speak at this?",
+      "direction": "an urgent whisper to himself",
+      "pause_after": 0.5
+    },
+    {
+      "id": "L007",
+      "character": "JULIET",
+      "text": "'Tis but thy name that is my enemy. Thou art thyself, though not a Montague. What's Montague? It is nor hand nor foot nor arm nor face nor any other part belonging to a man. O be some other name. What's in a name? That which we call a rose by any other word would smell as sweet.",
+      "pause_after": 0.9
+    },
+    {
+      "id": "L008",
+      "character": "ROMEO",
+      "text": "I take thee at thy word. Call me but love, and I'll be new baptized. Henceforth I never will be Romeo.",
+      "direction": "stepping into the light",
+      "pause_after": 0.6
+    },
+    {
+      "id": "L009",
+      "character": "JULIET",
+      "text": "What man art thou that, thus bescreened in night, so stumblest on my counsel?",
+      "direction": "startled",
+      "pause_after": 0.5
+    },
+    {
+      "id": "L010",
+      "character": "ROMEO",
+      "text": "By a name I know not how to tell thee who I am. My name, dear saint, is hateful to myself because it is an enemy to thee.",
+      "pause_after": 0.6
+    }
+  ]
+}
